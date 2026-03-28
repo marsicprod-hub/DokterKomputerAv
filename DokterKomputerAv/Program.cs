@@ -1,22 +1,31 @@
-﻿using Avalonia;
+using Avalonia;
+using Microsoft.Extensions.Hosting;
 using System;
 
-namespace DokterKomputerAv
-{
-    internal sealed class Program
-    {
-        // Initialization code. Don't use any Avalonia, third-party APIs or any
-        // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
-        // yet and stuff might break.
-        [STAThread]
-        public static void Main(string[] args) => BuildAvaloniaApp()
-            .StartWithClassicDesktopLifetime(args);
+namespace SystemGuardian;
 
-        // Avalonia configuration, don't remove; also used by visual designer.
-        public static AppBuilder BuildAvaloniaApp()
-            => AppBuilder.Configure<App>()
-                .UsePlatformDetect()
-                .WithInterFont()
-                .LogToTrace();
+internal sealed class Program
+{
+    public static IReadOnlyList<string> LaunchArguments { get; private set; } = Array.Empty<string>();
+    public static IHost AppHost { get; } = CreateHostBuilder().Build();
+
+    [STAThread]
+    public static void Main(string[] args)
+    {
+        LaunchArguments = args;
+        AppHost.Start();
+        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        AppHost.StopAsync().GetAwaiter().GetResult();
+        AppHost.Dispose();
     }
+
+    public static AppBuilder BuildAvaloniaApp()
+        => AppBuilder.Configure<App>()
+            .UsePlatformDetect()
+            .WithInterFont()
+            .LogToTrace();
+
+    private static IHostBuilder CreateHostBuilder()
+        => Host.CreateDefaultBuilder()
+            .ConfigureServices((_, services) => services.AddSystemGuardian());
 }

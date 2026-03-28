@@ -1,0 +1,111 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SystemGuardian.ViewModels"
+             x:Class="SystemGuardian.Views.RepairCenterView"
+             x:DataType="vm:RepairCenterViewModel">
+    <Grid ColumnDefinitions="1.2*,0.8*" ColumnSpacing="18">
+        <Border Grid.Column="0"
+                CornerRadius="24"
+                Background="#132238"
+                Padding="24">
+            <StackPanel Spacing="16">
+                <TextBlock Text="Repair queue"
+                           FontSize="24"
+                           FontWeight="SemiBold"
+                           Foreground="#F8FAFC" />
+                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+                    <TextBlock Text="{Binding PendingRepairCountText, StringFormat='{}Pending actions: {0}'}"
+                               Foreground="#93B7D4" />
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding ElevationStateText}"
+                               Foreground="#7FC8F8" />
+                </Grid>
+                <ItemsControl ItemsSource="{Binding RecommendedRepairs}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="16"
+                                    Background="#0D1B2E"
+                                    Padding="16"
+                                    Margin="0,0,0,12">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#F8FAFC" />
+                                        <TextBlock Text="{Binding Description}"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="#C7DAEC" />
+                                        <TextBlock Text="{Binding ActionType}"
+                                                   Foreground="#7FC8F8" />
+                                        <TextBlock Text="{Binding Target}"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="#C7DAEC" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1"
+                                               VerticalAlignment="Top"
+                                               Text="{Binding RequiresElevation, StringFormat='{}Elevated: {0}'}"
+                                               Foreground="#93B7D4" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1"
+                CornerRadius="24"
+                Background="#132238"
+                Padding="24">
+            <StackPanel Spacing="18">
+                <TextBlock Text="Execution controls"
+                           FontSize="24"
+                           FontWeight="SemiBold"
+                           Foreground="#F8FAFC" />
+                <TextBlock Text="Queued repairs can be resumed after elevation. If the current session is not elevated, SystemGuardian stores the queue and relaunches with administrator rights."
+                           TextWrapping="Wrap"
+                           Foreground="#C7DAEC" />
+                <Button Content="Run Recommended Repairs"
+                        Command="{Binding ApplyRecommendedRepairsCommand}"
+                        Height="44" />
+                <Button Content="Run New Scan"
+                        Command="{Binding ScanNowCommand}"
+                        Height="44" />
+                <Border CornerRadius="16"
+                        Background="#0D1B2E"
+                        Padding="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Current status"
+                                   Foreground="#93B7D4" />
+                        <TextBlock Text="{Binding CurrentStage}"
+                                   Foreground="#F8FAFC" />
+                        <TextBlock Text="{Binding StatusMessage}"
+                                   TextWrapping="Wrap"
+                                   Foreground="#C7DAEC" />
+                    </StackPanel>
+                </Border>
+                <Border CornerRadius="16"
+                        Background="#0D1B2E"
+                        Padding="16">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Installed applications snapshot"
+                                   Foreground="#93B7D4" />
+                        <ItemsControl ItemsSource="{Binding InstalledApplications}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,8"
+                                                Spacing="2">
+                                        <TextBlock Text="{Binding Name}"
+                                                   Foreground="#F8FAFC" />
+                                        <TextBlock Text="{Binding Version}"
+                                                   Foreground="#C7DAEC" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,12 +1,17 @@
 using Avalonia.Controls;
+using SystemGuardian.ViewModels;
 
-namespace DokterKomputerAv.Views
+namespace SystemGuardian.Views;
+
+public partial class MainWindow : Window
 {
-    public partial class MainWindow : Window
+    public MainWindow()
     {
-        public MainWindow()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+    }
+
+    public MainWindow(MainViewModel viewModel) : this()
+    {
+        DataContext = viewModel;
     }
 }

@@ -1,20 +1,79 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:DokterKomputerAv.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="DokterKomputerAv.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
+        xmlns:vm="using:SystemGuardian.ViewModels"
+        xmlns:views="using:SystemGuardian.Views"
+        x:Class="SystemGuardian.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Width="1280"
+        Height="840"
+        MinWidth="1080"
+        MinHeight="720"
+        Background="#08111F"
         Icon="/Assets/avalonia-logo.ico"
-        Title="DokterKomputerAv">
+        Title="SystemGuardian"
+        mc:Ignorable="d">
+    <Grid RowDefinitions="Auto,*" Margin="24">
+        <Border Grid.Row="0"
+                CornerRadius="24"
+                Background="#132238"
+                Padding="24"
+                Margin="0,0,0,18">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="SystemGuardian"
+                               FontSize="28"
+                               FontWeight="SemiBold"
+                               Foreground="#F8FAFC" />
+                    <TextBlock Text="{Binding StatusMessage}"
+                               FontSize="14"
+                               Foreground="#A8C0D8" />
+                    <TextBlock Text="{Binding MonitoringStateText}"
+                               FontSize="13"
+                               Foreground="#7FC8F8" />
+                    <ProgressBar Width="360"
+                                 Height="10"
+                                 Minimum="0"
+                                 Maximum="1"
+                                 Value="{Binding ScanProgress}" />
+                </StackPanel>
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
-    </Design.DataContext>
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="12"
+                            VerticalAlignment="Center">
+                    <Button Content="Export Report"
+                            Command="{Binding ExportReportCommand}"
+                            MinWidth="140" />
+                    <Button Content="Refresh Logs"
+                            Command="{Binding RefreshHistoryCommand}"
+                            MinWidth="140" />
+                    <Button Content="Apply Repairs"
+                            Command="{Binding ApplyRecommendedRepairsCommand}"
+                            MinWidth="150" />
+                    <Button Content="Scan Now"
+                            Command="{Binding ScanNowCommand}"
+                            Classes="accent"
+                            MinWidth="160" />
+                </StackPanel>
+            </Grid>
+        </Border>
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-
+        <TabControl Grid.Row="1"
+                    Background="Transparent">
+            <TabItem Header="Dashboard">
+                <views:DashboardView DataContext="{Binding Dashboard}" />
+            </TabItem>
+            <TabItem Header="Repair Center">
+                <views:RepairCenterView DataContext="{Binding RepairCenter}" />
+            </TabItem>
+            <TabItem Header="Action History">
+                <views:LogsView DataContext="{Binding Logs}" />
+            </TabItem>
+            <TabItem Header="Settings">
+                <views:SettingsView DataContext="{Binding Settings}" />
+            </TabItem>
+        </TabControl>
+    </Grid>
 </Window>

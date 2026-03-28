@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SystemGuardian.ViewModels"
+             x:Class="SystemGuardian.Views.LogsView"
+             x:DataType="vm:LogsViewModel">
+    <Border CornerRadius="24"
+            Background="#132238"
+            Padding="24">
+        <StackPanel Spacing="18">
+            <TextBlock Text="Persistent scan and repair history"
+                       FontSize="24"
+                       FontWeight="SemiBold"
+                       Foreground="#F8FAFC" />
+            <StackPanel Orientation="Horizontal"
+                        Spacing="12">
+                <Button Content="Refresh History"
+                        Command="{Binding RefreshHistoryCommand}"
+                        Width="160" />
+                <Button Content="Export Report"
+                        Command="{Binding ExportReportCommand}"
+                        Width="160" />
+            </StackPanel>
+            <ScrollViewer MaxHeight="620">
+                <ItemsControl ItemsSource="{Binding ActionHistory}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="16"
+                                    Background="#0D1B2E"
+                                    Padding="16"
+                                    Margin="0,0,0,12">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="18">
+                                    <TextBlock Text="{Binding Timestamp, StringFormat='{}{0:dd MMM yyyy HH:mm:ss}'}"
+                                               Foreground="#7FC8F8" />
+                                    <StackPanel Grid.Column="1"
+                                                Spacing="4">
+                                        <TextBlock Text="{Binding Summary}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#F8FAFC" />
+                                        <TextBlock Text="{Binding Category}"
+                                                   Foreground="#93B7D4" />
+                                        <TextBlock Text="{Binding Details}"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="#C7DAEC" />
+                                        <TextBlock Text="{Binding Outcome}"
+                                                   Foreground="#9AE6B4" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+    </Border>
+</UserControl>

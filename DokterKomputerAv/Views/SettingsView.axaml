@@ -1,0 +1,116 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SystemGuardian.ViewModels"
+             x:Class="SystemGuardian.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+    <ScrollViewer>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="18">
+            <Border Grid.Column="0"
+                    CornerRadius="24"
+                    Background="#132238"
+                    Padding="24">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Monitoring and repair policy"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               Foreground="#F8FAFC" />
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Monitoring interval (minutes)"
+                                   Foreground="#93B7D4" />
+                        <TextBox Text="{Binding MonitoringIntervalMinutesText}" />
+                    </StackPanel>
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Live telemetry interval (seconds)"
+                                   Foreground="#93B7D4" />
+                        <TextBox Text="{Binding LiveTelemetryIntervalSecondsText}" />
+                    </StackPanel>
+                    <CheckBox Content="Enable background monitoring"
+                              IsChecked="{Binding EnableBackgroundMonitoring}" />
+                    <CheckBox Content="Enable realtime telemetry alerts"
+                              IsChecked="{Binding EnableRealtimeAlerts}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="CPU alert threshold (%)"
+                                       Foreground="#93B7D4" />
+                            <TextBox Text="{Binding CpuAlertThresholdPercentText}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6">
+                            <TextBlock Text="Memory alert threshold (%)"
+                                       Foreground="#93B7D4" />
+                            <TextBox Text="{Binding MemoryAlertThresholdPercentText}" />
+                        </StackPanel>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Disk alert threshold (%)"
+                                       Foreground="#93B7D4" />
+                            <TextBox Text="{Binding DiskAlertThresholdPercentText}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6">
+                            <TextBlock Text="Alert cooldown (seconds)"
+                                       Foreground="#93B7D4" />
+                            <TextBox Text="{Binding AlertCooldownSecondsText}" />
+                        </StackPanel>
+                    </Grid>
+                    <CheckBox Content="Enable aggressive repairs"
+                              IsChecked="{Binding EnableAggressiveRepairs}" />
+                    <CheckBox Content="Allow process termination"
+                              IsChecked="{Binding AllowProcessTermination}" />
+                    <CheckBox Content="Allow service restart"
+                              IsChecked="{Binding AllowServiceRestart}" />
+                    <CheckBox Content="Allow temp/cache cleanup"
+                              IsChecked="{Binding AllowTemporaryCleanup}" />
+                    <CheckBox Content="Allow SFC / DISM repair commands"
+                              IsChecked="{Binding AllowSystemImageRepair}" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1"
+                    CornerRadius="24"
+                    Background="#132238"
+                    Padding="24">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Exclusions"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               Foreground="#F8FAFC" />
+                    <TextBlock Text="One entry per line. Process exclusions match partial names. Path exclusions match any contained path segment."
+                               TextWrapping="Wrap"
+                               Foreground="#C7DAEC" />
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Process exclusions"
+                                   Foreground="#93B7D4" />
+                        <TextBox Text="{Binding ProcessExclusionsText}"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 MinHeight="150" />
+                    </StackPanel>
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Path exclusions"
+                                   Foreground="#93B7D4" />
+                        <TextBox Text="{Binding PathExclusionsText}"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 MinHeight="150" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="12">
+                        <Button Content="Save Settings"
+                                Command="{Binding SaveSettingsCommand}"
+                                Width="150" />
+                        <Button Content="Reload Settings"
+                                Command="{Binding ReloadSettingsCommand}"
+                                Width="150" />
+                    </StackPanel>
+                    <Border CornerRadius="16"
+                            Background="#0D1B2E"
+                            Padding="14">
+                        <TextBlock Text="{Binding SettingsStatusMessage}"
+                                   TextWrapping="Wrap"
+                                   Foreground="#C7DAEC" />
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
